@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRM Đạt</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#142850">
+<meta name="robots" content="noindex,nofollow">
+<style>
+  html,body{margin:0;height:100%;background:#142850;font-family:Arial,sans-serif}
+  iframe{border:0;width:100%;height:100%;display:block;background:#fff}
+  #du{position:fixed;left:0;right:0;bottom:0;display:none;padding:10px;text-align:center;background:#142850}
+  #du a{color:#fff;font-size:15px}
+</style>
+</head>
+<body>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbyaWS5yrliSdOtfllOKelCiaSmU_GOv0wXy9hAhYxjc3BO2uypQX3oEFjxd8rwwNtMd/exec" allow="clipboard-write"></iframe>
+<div id="du"><a href="https://script.google.com/macros/s/AKfycbyaWS5yrliSdOtfllOKelCiaSmU_GOv0wXy9hAhYxjc3BO2uypQX3oEFjxd8rwwNtMd/exec" target="_top">Không vào được? Bấm đây mở trực tiếp</a></div>
+<script>
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+  // Hiện link dự phòng sau 8 giây, phòng khi điện thoại chặn đăng nhập trong khung
+  setTimeout(function(){document.getElementById('du').style.display='block';},8000);
+</script>
+</body>
+</html>
