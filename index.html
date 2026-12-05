@@ -11,16 +11,43 @@
 <meta name="robots" content="noindex,nofollow">
 <style>
   html,body{margin:0;height:100%;background:#142850;font-family:Arial,sans-serif}
-  iframe{border:0;width:100%;height:100%;display:block;background:#fff}
+  body{display:flex;flex-direction:column}
+  #tabs{display:flex;gap:6px;padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top));background:#142850;flex:0 0 auto}
+  #tabs button{flex:1;border:0;border-radius:8px;padding:9px 0;font-size:15px;font-weight:700;background:#24406f;color:#c9d6ee;cursor:pointer}
+  #tabs button.on{background:#fff;color:#142850}
+  #tabs button[data-k="bg"].on{color:#7a1f1f}
+  #wrap{position:relative;flex:1 1 auto}
+  iframe{position:absolute;inset:0;border:0;width:100%;height:100%;display:block;background:#fff}
+  iframe.off{visibility:hidden}
   #du{position:fixed;left:0;right:0;bottom:0;display:none;padding:10px;text-align:center;background:#142850}
   #du a{color:#fff;font-size:15px}
 </style>
 </head>
 <body>
-<iframe id="app" src="https://script.google.com/macros/s/AKfycbyaWS5yrliSdOtfllOKelCiaSmU_GOv0wXy9hAhYxjc3BO2uypQX3oEFjxd8rwwNtMd/exec" allow="clipboard-write"></iframe>
-<div id="du"><a href="https://script.google.com/macros/s/AKfycbyaWS5yrliSdOtfllOKelCiaSmU_GOv0wXy9hAhYxjc3BO2uypQX3oEFjxd8rwwNtMd/exec" target="_top">Không vào được? Bấm đây mở trực tiếp</a></div>
+<div id="tabs" role="tablist">
+  <button type="button" role="tab" data-k="kh" class="on">Khách</button>
+  <button type="button" role="tab" data-k="bg">Báo giá</button>
+</div>
+<div id="wrap">
+  <iframe id="kh" src="https://script.google.com/macros/s/AKfycbyaWS5yrliSdOtfllOKelCiaSmU_GOv0wXy9hAhYxjc3BO2uypQX3oEFjxd8rwwNtMd/exec" allow="clipboard-write"></iframe>
+  <iframe id="bg" class="off" data-src="https://script.google.com/macros/s/AKfycbzebxDc-eFNip9G1WGN8emWENlrzSglIEISwLH1fDuTyXzjuhMkuqRI49LaOaMx1ezT/exec" allow="clipboard-write"></iframe>
+</div>
+<div id="du"><a id="dua" href="https://script.google.com/macros/s/AKfycbyaWS5yrliSdOtfllOKelCiaSmU_GOv0wXy9hAhYxjc3BO2uypQX3oEFjxd8rwwNtMd/exec" target="_top">Không vào được? Bấm đây mở trực tiếp</a></div>
 <script>
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+  var URL_KH=document.getElementById('kh').src, URL_BG=document.getElementById('bg').getAttribute('data-src');
+  // 2 trong 1: bấm Khách / Báo giá, app báo giá chỉ tải khi bấm lần đầu, đổi qua lại không mất màn hình đang xem
+  function show(k){
+    var bg=document.getElementById('bg');
+    if(k==='bg'&&!bg.getAttribute('src'))bg.setAttribute('src',URL_BG);
+    document.getElementById('kh').classList.toggle('off',k!=='kh');
+    bg.classList.toggle('off',k!=='bg');
+    [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===k)});
+    document.getElementById('dua').href=k==='bg'?URL_BG:URL_KH;
+    try{history.replaceState(null,'',k==='bg'?'#baogia':'#')}catch(e){}
+  }
+  [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.addEventListener('click',function(){show(b.getAttribute('data-k'))})});
+  if(location.hash==='#baogia')show('bg');
   // Hiện link dự phòng sau 8 giây, phòng khi điện thoại chặn đăng nhập trong khung
   setTimeout(function(){document.getElementById('du').style.display='block';},8000);
 </script>
